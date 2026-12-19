@@ -50,8 +50,9 @@ Connect the repo in Cloudflare → Workers & Pages → Create → Import a repos
 - Output directory: `dist`
 - Node version: picked up from `.node-version` (22)
 
-`public/_headers` sets caching and security headers. If the Pages URL is not
-`ahad-portfolio.pages.dev`, update the `og:url`, `og:image` and canonical tags in `index.html`.
+Live at **https://ahad-portfolio.ahad53344.workers.dev**. `public/_headers` sets caching and
+security headers. If the site moves to a custom domain, update the `og:url`, `og:image` and
+canonical tags in `index.html`.
 
 ## Content
 

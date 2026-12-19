@@ -3,6 +3,9 @@
 {
   "name": "ahad-portfolio",
   "compatibility_date": "2026-12-01",
+  // Keep the public *.workers.dev address switched on across deploys.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
