@@ -35,7 +35,15 @@ npm run build    # production build in dist/
 npm run preview  # serve the build
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
+
+Connect the repo in Cloudflare → Workers & Pages → Create → Import a repository.
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (uses `wrangler.jsonc`, which serves `./dist`)
+- Node version: picked up from `.node-version` (22)
+
+## Deploy (Cloudflare Pages, alternative)
 
 - Framework preset: **Vite**
 - Build command: `npm run build`
