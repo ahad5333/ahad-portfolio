@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.env*
+
+# Original photos (uncropped, include third-party signage). Only the crops in public/images are published.
+assets-source/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo

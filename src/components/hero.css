@@ -1,0 +1,178 @@
+.hero {
+  --name-size: 20.6vw;
+  --photo-h: min(118vw, 62svh);
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--white);
+  isolation: isolate;
+}
+
+/* Faint engineering grid, fading toward the bottom. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 12, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.055) 1px, transparent 1px);
+  background-size: calc(100% / 12) calc(100% / 8);
+  mask-image: linear-gradient(to bottom, black 20%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero__top {
+  position: relative;
+  z-index: 5;
+  padding: calc(var(--nav-h) + 14px) var(--gutter) 0;
+  display: grid;
+  gap: 18px;
+}
+
+.hero__label { display: flex; gap: 10px; }
+.hero__idx { color: var(--red-on-light); }
+
+.hero__pitch {
+  margin-top: 10px;
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+
+.hero__now { display: none; }
+
+.hero__status { display: inline-flex; align-items: center; gap: 8px; }
+.hero__dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+  animation: pulse 2s infinite;
+}
+
+/* ---------- Name + photo layering: line 1 → photo → line 2 → keycap ---------- */
+.hero__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 calc(var(--gutter) * 0.6);
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: var(--name-size);
+  line-height: 0.8;
+  letter-spacing: -0.012em;
+  color: var(--black);
+}
+
+.hero__line {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+  margin-top: -0.04em;
+  white-space: nowrap;
+}
+.hero__line--1 { z-index: 1; }
+.hero__line--2 { z-index: 3; text-align: right; padding-bottom: 0.03em; }
+.hero__char { display: inline-block; will-change: transform; }
+
+.hero__photo {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  height: var(--photo-h);
+  width: auto;
+  aspect-ratio: 576 / 724;
+  margin-left: calc(var(--photo-h) * -0.398);
+  object-fit: contain;
+  object-position: bottom;
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 14%, #000 40%), linear-gradient(to bottom, #000 58%, transparent 92%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 14%, #000 40%), linear-gradient(to bottom, #000 58%, transparent 92%);
+  mask-composite: intersect;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero__canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero__keycap-tag {
+  position: absolute;
+  z-index: 5;
+  right: var(--gutter);
+  top: 37%;
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+  text-align: right;
+}
+.hero__swap {
+  font-size: 11px;
+  color: var(--grey);
+  padding: 4px 0;
+  transition: color 0.25s;
+}
+.hero__swap:hover { color: var(--red-on-light); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .hero {
+    --name-size: min(20.6vw, 38svh);
+    --photo-h: min(80svh, 64vw);
+    min-height: 680px;
+  }
+
+  .hero__top {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding-top: calc(var(--nav-h) + 40px);
+  }
+
+  .hero__pitch { font-size: 16px; max-width: 30ch; }
+
+  .hero__now {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    min-width: 230px;
+    padding-left: 18px;
+    border-left: 2px solid var(--red);
+  }
+  .hero__now-big {
+    font-family: var(--f-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 30px;
+    line-height: 0.95;
+  }
+  .hero__now-link {
+    font-size: 14px;
+    font-weight: 560;
+    border-bottom: 1.5px solid currentColor;
+    padding-bottom: 2px;
+    transition: color 0.25s;
+  }
+  .hero__now-link:hover { color: var(--red-on-light); }
+
+  .hero__keycap-tag { top: auto; bottom: calc(var(--name-size) * 1.66); right: calc(var(--gutter) * 1.2); }
+}
+
+@media (max-width: 899px) {
+  .hero__keycap-tag {
+    top: calc(var(--nav-h) + 168px);
+    left: var(--gutter);
+    right: auto;
+    justify-items: start;
+    text-align: left;
+  }
+}

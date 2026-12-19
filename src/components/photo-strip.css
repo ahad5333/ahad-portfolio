@@ -1,0 +1,147 @@
+.strip {
+  position: relative;
+  background: var(--white);
+  color: var(--black);
+  overflow: hidden;
+}
+
+/* Mobile / reduced motion: native horizontal swipe with snap. */
+.strip__track {
+  display: flex;
+  gap: 14px;
+  padding: clamp(72px, 12vh, 120px) var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  align-items: stretch;
+}
+.strip__track::-webkit-scrollbar { display: none; }
+
+.strip__panel {
+  flex: none;
+  width: 80vw;
+  height: min(108vw, 70svh);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.strip__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+.strip__label { display: flex; gap: 10px; }
+.strip__label span { color: var(--red-on-light); }
+.strip__heading {
+  display: grid;
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(64px, 19vw, 200px);
+  line-height: 0.8;
+}
+.strip__heading span:last-child { color: var(--red); }
+.strip__lede { max-width: 32ch; font-size: 16px; text-wrap: pretty; }
+.strip__hint { color: var(--grey); display: flex; gap: 8px; }
+.strip__hint span { color: var(--red-on-light); }
+
+.strip__photo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.strip__img {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.strip__img img {
+  width: 116%;
+  max-width: none;
+  height: 100%;
+  margin-left: -8%;
+  object-fit: cover;
+}
+.strip__photo figcaption span { color: var(--red-on-light); }
+
+.strip__quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 0 8px 10px;
+}
+.strip__mark {
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 220px;
+  line-height: 0.7;
+  color: var(--red);
+  height: 0.55em;
+}
+.strip__quote p {
+  font-size: clamp(28px, 7vw, 54px);
+  font-weight: 520;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-stretch: 110%;
+  text-wrap: balance;
+}
+.strip__quote footer { color: var(--grey); }
+
+.strip__stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  border-radius: 4px;
+}
+.strip__stat--red { background: var(--red); color: var(--white); }
+.strip__stat--dark { background: var(--black); color: var(--white); }
+.strip__stat--light { background: var(--paper); color: var(--black); }
+.strip__stat-meta { opacity: 0.8; }
+.strip__stat-value {
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(120px, 34vw, 260px);
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+}
+.strip__stat-value.is-long { font-size: clamp(56px, 14vw, 104px); line-height: 0.84; }
+.strip__stat--dark .strip__stat-value { color: var(--white); }
+.strip__stat--dark .strip__stat-value::first-line { color: var(--red-on-dark); }
+.strip__stat-label { font-size: 16px; max-width: 26ch; line-height: 1.35; }
+
+@media (min-width: 900px) {
+  .strip { height: 100svh; display: flex; align-items: center; }
+  .strip__track {
+    overflow: visible;
+    gap: 2.4vw;
+    padding: 0 var(--gutter);
+    height: 74svh;
+    width: max-content;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+  .strip__panel { height: 100%; width: auto; }
+  .strip__intro { width: min(42vw, 600px); padding-right: 2vw; }
+  .strip__heading { font-size: min(10.5vw, 24svh); }
+  .strip__photo { aspect-ratio: auto; }
+  .strip__img { height: calc(100% - 28px); flex: none; aspect-ratio: 3 / 4; }
+  .strip__quote { width: min(36vw, 560px); padding: 0 1vw 28px; }
+  .strip__quote p { font-size: min(3.2vw, 6svh); }
+  .strip__stat { width: min(28vw, 420px); padding: 28px; }
+  .strip__stat-value { font-size: min(13vw, 30svh); }
+  .strip__stat-value.is-long { font-size: min(5.6vw, 13svh); }
+}
+
+/* Reduced motion on desktop: keep the native horizontal scroller. */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .strip { height: auto; display: block; }
+  .strip__track { overflow-x: auto; width: auto; height: 80svh; padding: 10svh var(--gutter); box-sizing: content-box; }
+}

@@ -1,0 +1,134 @@
+/* Deep red (#C8101A) so white text passes AA at every size (5.6:1). */
+.ct {
+  --ct-bg: var(--red-on-light);
+  background: var(--ct-bg);
+  color: var(--white);
+  padding: clamp(96px, 16vh, 180px) var(--gutter) clamp(80px, 12vh, 140px);
+}
+
+.ct__label { display: flex; gap: 10px; color: rgba(244, 242, 238, 0.85); margin-bottom: 22px; }
+.ct__label span { color: var(--white); }
+
+.ct__title {
+  display: grid;
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(64px, 15vw, 250px);
+  line-height: 0.8;
+  margin-bottom: clamp(48px, 8vh, 96px);
+}
+.ct__title-line { display: block; overflow: hidden; padding-top: 0.04em; }
+.ct__title-line:last-child { color: var(--black); }
+
+.ct__grid { display: grid; gap: 56px; }
+
+.ct__lede { font-size: clamp(18px, 1.6vw, 22px); max-width: 34ch; line-height: 1.35; margin-bottom: 28px; }
+
+.ct__email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.ct__email {
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(30px, 4vw, 64px);
+  line-height: 0.95;
+  word-break: break-all;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
+}
+.ct__email:hover { background-size: 100% 3px; }
+.ct__copy {
+  border: 1px solid rgba(244, 242, 238, 0.6);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 11px;
+  transition: background 0.25s, color 0.25s;
+}
+.ct__copy:hover { background: var(--white); color: var(--ct-bg); }
+
+.ct__links { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(244, 242, 238, 0.35); }
+.ct__links li { border-bottom: 1px solid rgba(244, 242, 238, 0.35); }
+.ct__links a {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  transition: padding 0.4s var(--ease-out);
+}
+.ct__links a span:nth-child(2) { font-size: 15px; overflow-wrap: anywhere; }
+.ct__links a:hover { padding-left: 10px; }
+.ct__links .mono { color: rgba(244, 242, 238, 0.85); }
+
+/* ---------- Form ---------- */
+.ct__form {
+  display: grid;
+  gap: 18px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 16px;
+  padding: clamp(20px, 2.6vw, 36px);
+}
+.ct__types { border: 0; margin: 0; padding: 0; }
+.ct__types legend { padding: 0; margin-bottom: 12px; color: var(--grey-dark); }
+.ct__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct__chip {
+  position: relative;
+  border: 1px solid rgba(244, 242, 238, 0.25);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.ct__chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.ct__chip:hover { border-color: var(--white); }
+.ct__chip.is-on { background: var(--red); border-color: var(--red); }
+.ct__chip:has(input:focus-visible) { outline: 2px solid var(--white); outline-offset: 2px; }
+
+.ct__field { display: grid; gap: 8px; }
+.ct__field .mono { color: var(--grey-dark); }
+.ct__field input,
+.ct__field textarea {
+  font: inherit;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 242, 238, 0.3);
+  padding: 10px 0 12px;
+  font-size: 17px;
+  resize: vertical;
+  border-radius: 0;
+  transition: border-color 0.25s;
+}
+.ct__field input::placeholder,
+.ct__field textarea::placeholder { color: rgba(244, 242, 238, 0.4); }
+.ct__field input:focus,
+.ct__field textarea:focus { outline: none; border-bottom-color: var(--red-on-dark); }
+.ct__field input:focus-visible,
+.ct__field textarea:focus-visible { box-shadow: 0 2px 0 var(--red-on-dark); }
+
+.ct__error { color: #ff8a8a; font-size: 14px; }
+
+.ct__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.ct__btn {
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+.ct__btn:active { transform: translateY(1px); }
+.ct__btn--dark { background: var(--red); color: var(--white); }
+.ct__btn--dark:hover { background: #ff2b31; }
+.ct__btn--light { background: var(--white); color: var(--black); }
+.ct__btn--light:hover { background: #ffffff; }
+.ct__note { color: var(--grey-dark); text-transform: none; font-size: 11px; letter-spacing: 0.01em; }
+
+@media (min-width: 900px) {
+  .ct__grid { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; }
+}

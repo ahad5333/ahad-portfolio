@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers
+
+# Vite output is content-hashed: cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts, images and the share image change rarely.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/images/*
+  Cache-Control: public, max-age=604800
+/og.png
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

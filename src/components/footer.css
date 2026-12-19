@@ -1,0 +1,72 @@
+.ft {
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+  padding: clamp(72px, 12vh, 140px) var(--gutter) 0;
+  overflow: hidden;
+}
+
+.ft__top {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: clamp(48px, 8vh, 96px);
+}
+.ft__tag {
+  display: grid;
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(64px, 13vw, 210px);
+  line-height: 0.8;
+}
+.ft__tag span:last-child { color: var(--red); }
+.ft__cap { height: clamp(220px, 30vw, 420px); }
+
+.ft__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 24px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(244, 242, 238, 0.14);
+}
+.ft__h { color: var(--grey-dark); margin-bottom: 14px; font-weight: 400; }
+.ft__cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ft__cols a { transition: color 0.25s; overflow-wrap: anywhere; }
+.ft__cols a:hover { color: var(--red-on-dark); }
+.ft__muted { color: var(--grey-dark); }
+.ft__status p { display: flex; align-items: center; gap: 10px; }
+.ft__dot { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.18); flex: none; }
+
+.ft__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(244, 242, 238, 0.14);
+  color: var(--grey-dark);
+  text-transform: none;
+  font-size: 11.5px;
+}
+.ft__up { color: var(--white); }
+.ft__up:hover { color: var(--red-on-dark); }
+
+.ft__word {
+  font-family: var(--f-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 23.4vw;
+  line-height: 0.74;
+  letter-spacing: -0.01em;
+  color: #161617;
+  margin: 0 calc(var(--gutter) * -0.4);
+  white-space: nowrap;
+  user-select: none;
+  translate: 0 0.1em;
+}
+
+@media (min-width: 900px) {
+  .ft__top { grid-template-columns: 1fr minmax(280px, 34vw); }
+  .ft__cols { grid-template-columns: 1fr 1fr 1.4fr 1fr; }
+}

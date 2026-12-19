@@ -1,0 +1,30 @@
+.message {
+  position: relative;
+  z-index: 1;
+  background: var(--black);
+  color: var(--white);
+  padding: clamp(96px, 18vh, 200px) var(--gutter);
+  display: grid;
+  gap: 40px;
+}
+
+.message__label { color: var(--grey-dark); display: flex; gap: 10px; }
+.message__label span { color: var(--red-on-dark); }
+
+.message__text {
+  max-width: 21ch;
+  font-size: clamp(36px, 6.4vw, 104px);
+  font-weight: 520;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+.message__text strong { color: var(--red-on-dark); font-weight: 720; }
+
+.message__sign { color: var(--grey-dark); justify-self: end; }
+
+@media (min-width: 900px) {
+  .message { grid-template-columns: 220px 1fr; }
+  .message__sign { grid-column: 2; }
+}
