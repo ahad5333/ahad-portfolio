@@ -16,6 +16,8 @@ export const site = {
   email: 'ahad53344@gmail.com',
   phone: { display: '+91 63016 55968', href: 'tel:+916301655968' },
   whatsapp: 'https://wa.me/916301655968',
+  /** Full https:// address of the free sample page. While this is empty, its button stays hidden. */
+  freeSample: '',
   socials: [
     { name: 'GitHub', href: 'https://github.com/ahad5333' },
     { name: 'LinkedIn', href: 'https://www.linkedin.com/in/mohammed-ahadullah-962951200/' },

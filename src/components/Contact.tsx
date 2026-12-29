@@ -73,6 +73,15 @@ export default function Contact() {
             Got an idea, a deadline or a half-built app? Tell me about it.
           </p>
 
+          {site.freeSample && (
+            <div className="ct__sample">
+              <p id="ct-sample">Own a shop or local business? See a sample of your website before you pay anything.</p>
+              <a className="ct__btn ct__btn--light" href={site.freeSample} target="_blank" rel="noreferrer" aria-describedby="ct-sample">
+                Get a free sample <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+
           <div className="ct__email-row">
             <a className="ct__email" href={`mailto:${site.email}`}>
               {site.email}

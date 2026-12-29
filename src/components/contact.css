@@ -25,6 +25,9 @@
 
 .ct__lede { font-size: clamp(18px, 1.6vw, 22px); max-width: 34ch; line-height: 1.35; margin-bottom: 28px; }
 
+.ct__sample { display: grid; gap: 16px; justify-items: start; margin-bottom: 36px; }
+.ct__sample p { font-size: clamp(18px, 1.6vw, 22px); max-width: 34ch; line-height: 1.35; }
+
 .ct__email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
 .ct__email {
   font-family: var(--f-display);
